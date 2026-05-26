@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Plagiarism Checker{% endblock %}
+
+{% block page_title %}Plagiarism Checker{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tools.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="tool-page">
+
+    <div class="input-panel">
+        <h1>🔍 Plagiarism Checker</h1>
+        <p>Compare source text with another text to check plagiarism similarity.</p>
+
+        <form method="POST">
+
+            <label>Source Text</label>
+            <textarea
+                name="source_text"
+                id="sourceText"
+                placeholder="Paste original/source text here..."
+                required
+            >{{ source_text }}</textarea>
+
+            <label>Text to Check</label>
+            <textarea
+                name="check_text"
+                id="checkText"
+                placeholder="Paste text to check here..."
+                required
+            >{{ check_text }}</textarea>
+
+            <div class="tool-bottom">
+                <span id="wordCount">Enter both texts</span>
+                <button type="submit">Check Plagiarism</button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="result-panel">
+        <h2>Result</h2>
+
+        {% if output %}
+
+            {% if output.get("error") %}
+                <div class="error-box">
+                    {{ output.get("error") }}
+                </div>
+            {% else %}
+
+                <div class="score-circle">
+                    {{ output.get("plagiarism_percent", 0) }}%
+                </div>
+
+                <p>
+                    <strong>Final Result:</strong>
+                    {{ output.get("result") }}
+                </p>
+
+                <div class="bar-box">
+                    <label>Plagiarized: {{ output.get("plagiarism_percent", 0) }}%</label>
+                    <div class="bar">
+                        <div class="bar-fill" style="--w: {{ output.get('plagiarism_percent', 0) }}%;"></div>
+                    </div>
+                </div>
+
+                <div class="bar-box">
+                    <label>Original / Not Similar: {{ output.get("original_percent", 0) }}%</label>
+                    <div class="bar">
+                        <div class="bar-fill human-fill" style="--w: {{ output.get('original_percent', 0) }}%;"></div>
+                    </div>
+                </div>
+
+                <p>
+                    <strong>Confidence:</strong>
+                    {{ output.get("confidence", 0) }}%
+                </p>
+
+            {% endif %}
+
+        {% else %}
+            <p class="empty">Add both texts to begin plagiarism analysis.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

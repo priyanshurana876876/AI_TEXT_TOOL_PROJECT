@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}AI Text Tool{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="shortcut icon" href="/static/images/favicon.ico" type="image/x-icon">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+{% if session.get("user_id") %}
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">AI<span>Tools</span></div>
+
+        <a href="{{ url_for('dashboard') }}"> Dashboard</a>
+        <a href="{{ url_for('ai_detector') }}">AI Detector</a>
+        <a href="{{ url_for('humanizer') }}"> Humanizer</a>
+        <a href="{{ url_for('grammar') }}"> Grammar</a>
+        <a href="{{ url_for('summarizer') }}"> Summarizer</a>
+        <a href="{{ url_for('translator') }}"> Translator</a>
+        <a href="{{ url_for('plagiarism') }}">Plagiarism</a>
+        <a href="{{ url_for('history') }}"> History</a>
+        
+        <a href="{{ url_for('logout') }}" class="logout"> Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            Hello, {{ session.get("user_name") }}
+        </div>
+
+        <div class="flash-area">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <!-- <div class="flash {{ category }}">{{ message }}</div> -->
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+</div>
+
+{% else %}
+
+<div class="auth-layout">
+
+    <div class="flash-area">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    {% block auth_content %}{% endblock %}
+
+</div>
+
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

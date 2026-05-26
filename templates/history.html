@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}History{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tools.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="single-tool">
+    <h1>History</h1>
+
+    {% if records %}
+        {% for r in records %}
+            <div class="history-card">
+                <h3>{{ r.tool_name }}</h3>
+                <p><strong>Date:</strong> {{ r.created_at }}</p>
+
+                <details>
+                    <summary>Input Text</summary>
+                    <pre>{{ r.input_text }}</pre>
+                </details>
+
+                <details>
+                    <summary>Output Text</summary>
+                    <pre>{{ r.output_text }}</pre>
+                </details>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No history found.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

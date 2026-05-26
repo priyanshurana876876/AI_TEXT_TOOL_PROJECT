@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <div class="dashboard-header">
+        <h1>AI Text Tool Dashboard</h1>
+        <p class="subtitle">
+            Choose a tool to start working with AI-powered text utilities.
+        </p>
+    </div>
+
+    <div class="tool-grid">
+
+        <!-- AI Detector -->
+        <a href="{{ url_for('ai_detector') }}" class="tool-card">
+            <div class="tool-icon">🤖</div>
+            <h2>AI Detector</h2>
+            <p>Check whether text is AI-generated or human-written.</p>
+        </a>
+
+        <!-- Plagiarism -->
+        <a href="{{ url_for('plagiarism') }}" class="tool-card">
+            <div class="tool-icon">🔍</div>
+            <h2>Plagiarism Checker</h2>
+            <p>Compare two texts and detect plagiarism similarity.</p>
+        </a>
+
+        <!-- Humanizer -->
+        <a href="{{ url_for('humanizer') }}" class="tool-card">
+            <div class="tool-icon">✨</div>
+            <h2>Humanizer</h2>
+            <p>Convert robotic AI text into natural human style.</p>
+        </a>
+
+        <!-- Grammar -->
+        <a href="{{ url_for('grammar') }}" class="tool-card">
+            <div class="tool-icon">📝</div>
+            <h2>Grammar Checker</h2>
+            <p>Fix grammar, spelling, punctuation, and sentence errors.</p>
+        </a>
+
+        <!-- Summarizer -->
+        <a href="{{ url_for('summarizer') }}" class="tool-card">
+            <div class="tool-icon">📄</div>
+            <h2>Text Summarizer</h2>
+            <p>Summarize long text into short and clear points.</p>
+        </a>
+
+        <!-- Translator -->
+        <a href="{{ url_for('translator') }}" class="tool-card">
+            <div class="tool-icon">🌐</div>
+            <h2>Translator</h2>
+            <p>Translate text into multiple languages instantly.</p>
+        </a>
+
+        <!-- History -->
+        <a href="{{ url_for('history') }}" class="tool-card">
+            <div class="tool-icon">🕘</div>
+            <h2>History</h2>
+            <p>View your previous analysis and saved reports.</p>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

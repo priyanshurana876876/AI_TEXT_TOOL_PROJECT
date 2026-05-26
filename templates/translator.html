@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Translator{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tools.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="single-tool">
+    <h1>Translator</h1>
+    <form method="POST">
+
+        <select name="language">
+            <option value="Hindi" {% if language == "Hindi" %}selected{% endif %}>Hindi</option>
+            <option value="English" {% if language == "English" %}selected{% endif %}>English</option>
+            <option value="Spanish" {% if language == "Spanish" %}selected{% endif %}>Spanish</option>
+            <option value="French" {% if language == "French" %}selected{% endif %}>French</option>
+            <option value="German" {% if language == "German" %}selected{% endif %}>German</option>
+        </select>
+
+        <textarea name="text" id="textInput" placeholder="Paste text to translate..." required>{{ input_text }}</textarea>
+
+        <div class="tool-bottom">
+            <span id="wordCount">0 Words</span>
+            <button type="submit">Translate</button>
+        </div>
+    </form>
+
+    {% if output %}
+    <div class="output-box">
+        <h2>Translated Text</h2>
+        <pre>{{ output }}</pre>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

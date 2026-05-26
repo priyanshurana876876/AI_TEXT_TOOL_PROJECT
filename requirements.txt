@@ -1,0 +1,9 @@
+Flask
+pymysql
+bcrypt
+python-dotenv
+groq
+scikit-learn
+numpy
+pandas
+joblib

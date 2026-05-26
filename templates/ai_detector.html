@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}AI Detector{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tools.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="tool-page">
+
+    <div class="input-panel">
+        <h1>AI Detector</h1>
+        <p>Enter text to check AI-generated or human-written content.</p>
+
+        <form method="POST">
+            <textarea name="text" id="textInput" placeholder="Paste your text here..." required>{{ input_text }}</textarea>
+
+            <div class="tool-bottom">
+                <span id="wordCount">0 Words</span>
+                <button type="submit">Detect AI</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="result-panel">
+        <h2>Result</h2>
+
+        {% if output %}
+            <div class="score-circle">
+                {{ output.ai_percent if output.ai_percent is not none else "--" }}%
+            </div>
+
+            <p><strong>Final Result:</strong> {{ output.result }}</p>
+
+            {% if output.ai_percent is not none %}
+                <div class="bar-box">
+                    <label>AI Generated: {{ output.ai_percent }}%</label>
+                    <div class="bar-fill" style="--w: {{ output.get('ai_percent', 0) }}%;"></div>
+                </div>
+
+                <div class="bar-box">
+                    <label>Human Written: {{ output.human_percent }}%</label>
+                    <div class="bar-fill" style="--w: {{ output.get('human_percent', 0) }}%;"></div>
+                </div>
+
+                <p><strong>Confidence:</strong> {{ output.confidence }}%</p>
+            {% endif %}
+
+            {% if output.used_groq %}
+                <hr>
+                <h3>Groq Fallback Result</h3>
+                <pre>{{ output.groq_result }}</pre>
+            {% endif %}
+
+        {% else %}
+            <p class="empty">Add text to begin analysis.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

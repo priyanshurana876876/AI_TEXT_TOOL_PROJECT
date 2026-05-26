@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block auth_content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <h1>Login</h1>
+        <p class="auth-subtitle">Welcome back to AI Text Tool</p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="switch-link">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Register</a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

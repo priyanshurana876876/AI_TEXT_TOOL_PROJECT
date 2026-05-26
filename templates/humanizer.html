@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Humanizer{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tools.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="single-tool">
+    <h1>Humanizer</h1>
+    <form method="POST">
+        <textarea name="text" id="textInput" placeholder="Paste AI text here..." required>{{ input_text }}</textarea>
+        <div class="tool-bottom">
+            <span id="wordCount">0 Words</span>
+            <button type="submit">Humanize</button>
+        </div>
+    </form>
+
+    {% if output %}
+    <div class="output-box">
+        <h2>Humanized Text</h2>
+        <pre>{{ output }}</pre>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

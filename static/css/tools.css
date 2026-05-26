@@ -1,0 +1,149 @@
+.tool-page {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    width: 92%;
+    margin: 30px auto;
+}
+
+.input-panel,
+.result-panel,
+.single-tool,
+.output-box,
+.history-card {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.input-panel h1,
+.result-panel h2,
+.single-tool h1 {
+    color: #22c55e;
+}
+
+textarea {
+    width: 100%;
+    min-height: 350px;
+    background: #111827;
+    color: white;
+    border: 1px solid #374151;
+    border-radius: 14px;
+    padding: 18px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+select {
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: #111827;
+    color: white;
+    border: 1px solid #374151;
+}
+
+.tool-bottom {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    background: #22c55e;
+    color: #052e16;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+.score-circle {
+    font-size: 42px;
+    text-align: center;
+    color: #22c55e;
+    margin: 30px 0;
+}
+
+.bar-box {
+    margin: 18px 0;
+}
+
+.bar {
+    height: 12px;
+    background: #111827;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.bar-fill {
+    width: var(--w);
+    height: 100%;
+    background: #22c55e;
+}
+
+pre {
+    white-space: pre-wrap;
+    background: #111827;
+    padding: 18px;
+    border-radius: 12px;
+    color: #e5e7eb;
+}
+
+.empty {
+    color: #9ca3af;
+    text-align: center;
+    margin-top: 100px;
+}
+
+.single-tool {
+    width: 80%;
+    margin: 30px auto;
+}
+
+.output-box {
+    margin-top: 25px;
+}
+
+.history-card {
+    margin-bottom: 20px;
+}
+
+.input-panel label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    color: #d1d5db;
+    font-weight: bold;
+}
+
+#sourceText,
+#checkText {
+    min-height: 180px;
+}
+
+.bar-fill {
+    width: var(--w);
+    height: 100%;
+    background: #22c55e;
+}
+
+.human-fill {
+    background: #38bdf8;
+}
+
+.error-box {
+    background: #7f1d1d;
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
